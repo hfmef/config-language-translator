@@ -10,7 +10,7 @@ expression: "!(" item+ ")"
      | DEC -> decimal
      | NAME -> reference
      | OP -> operation
-BIN.2: /0[bB][01]+/
+BIN.2: /0[bB][01]+(?![a-zA-Z0-9_])/
 DEC: /[0-9]+/
 STRING: /@"[^"\r\n]*"/
 NAME: /[_A-Z][_a-zA-Z0-9]*/
