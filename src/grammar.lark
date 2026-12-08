@@ -1,0 +1,19 @@
+start: assignment* value?
+assignment: NAME "=" value ";"
+?value: BIN -> binary
+      | STRING -> string
+      | array
+      | expression
+array: "[" value* "]"
+expression: "!(" item+ ")"
+?item: value
+     | DEC -> decimal
+     | NAME -> reference
+     | OP -> operation
+BIN.2: /0[bB][01]+/
+DEC: /[0-9]+/
+STRING: /@"[^"\r\n]*"/
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+OP: "+" | "-" | "*" | "concat()" | "concat"
+%import common.WS
+%ignore WS
